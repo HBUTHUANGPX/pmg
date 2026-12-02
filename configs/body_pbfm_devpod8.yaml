@@ -1,0 +1,79 @@
+# Body-only training with the reviewed PBFM Root100k and frozen Tokenizer.
+stage: body
+cache: /data/nas_ray/motion_datasets/md_pmg/pbfm-reference-combined-head29-20261022-v3
+urdf: /data/nas_ray/md-ai-kit/jerry.huang/logs/md_mogen/perceptive-assets-20261017/robot_assets/rx_p2_27dof_1014_nohead.urdf
+tokenizer_checkpoint: /data/nas_ray/md-ai-kit/jerry.huang/logs/md_pmg/tokenizer-3488-w256-l4-20261021/tokenizer/step-0100000.pt
+root_checkpoint: /data/nas_ray/md-ai-kit/jerry.huang/logs/md_pmg/root-pbfm-devpod8-20261022-r3/root-pbfm-devpod8-20261022-r3/step-0100000.pt
+output: /data/nas_ray/md-ai-kit/jerry.huang/logs/md_pmg/body-pbfm-devpod8-20261023/body
+model:
+  coordinate_frame: z_up
+  decoder_representation: joint_local_v2
+  contact_head: raw_mse
+  tokenizer: {width: 256, layers: 4, heads: 4, ffn: 512}
+  root: {width: 512, layers: 3, heads: 16, ffn: 1024}
+  body: {width: 1024, layers: 8, heads: 16, ffn: 1024}
+  fps: 25
+  patch: 4
+  latent_dim: 64
+  levels: 64
+  diffusion_steps: 10
+  text_dim: 4096
+  contact_distance: 0.03
+  contact_speed: 0.05
+loss:
+  latent: 1.0
+  joint: 1.0
+  root_rotation: 4.0
+  fk_position: 0.5
+  fk_rotation: 0.5
+  joint_velocity: 0.1
+  reconstruction: 1.0
+  goal: 0.1
+  joint_seam: 0.1
+  tilt_seam: 0.1
+  sliding: 0.01
+  penetration: 0.01
+  auxiliary_warmup: 1000
+  geometry_max_time: 2
+train:
+  device: cuda
+  cpu_threads: 2
+  seed: 20261023
+  batch_size: 512
+  microbatch: 64
+  steps: 100000
+  learning_rate: 0.00002
+  warmup_steps: 1000
+  generated_history_warmup_steps: 2000
+  gradient_clip: 1.0
+  precision: fp32
+  start_anchor: measured_history
+  require_root_start_anchor: true
+  history_lengths: [8, 16, 32]
+  generation_lengths: [28, 52, 80, 96]
+  time_pairs:
+    - [8, 28]
+    - [8, 52]
+    - [8, 80]
+    - [8, 96]
+    - [16, 28]
+    - [16, 52]
+    - [16, 80]
+    - [16, 96]
+    - [32, 28]
+    - [32, 52]
+    - [32, 80]
+  history_advances: [4, 8, 12, 16]
+  future_condition_lengths: [0]
+  max_frames: 144
+  predicted_root_probability: 0.5
+  generated_history_probability: 0.5
+  sample_steps: 4
+  terrain_weights: {flat: 0.5, stair_up: 0.25, stair_down: 0.25}
+  repeat_stair_endpoints: true
+  log_every: 1
+  checkpoint_every: 5000
+  swanlab: true
+  swanlab_run_id: null
+  swanlab_project: md-pmg-rxp2-body-pbfm-balanced-20261023
+  swanlab_mode: cloud

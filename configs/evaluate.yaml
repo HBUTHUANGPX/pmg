@@ -1,0 +1,8 @@
+checkpoint: outputs/md-pmg/generator/step-1000000.pt
+cache: /data/nas_ray/motion_datasets/md_pmg/small3488-25hz-zup-no-backward-ascent-20261021
+urdf: infra/md-assets/robots/rx/rx_p2_27dof_1014/rx_p2_27dof_1014_nohead.urdf
+output: outputs/md-pmg/evaluation
+device: cuda
+cases: 16
+steps: 10
+seed: 7

@@ -1,0 +1,28 @@
+# Prepared but not submitted. Source is pinned to the pushed training commit.
+config_version: 1
+cluster: baidu_bd_a800
+image: md-gmt-lab-6-0:isaaclab-3.0.0-beta2-sim-6.0.1.0-ray-2.52.0
+num_gpus: 16
+experiment_name: md-pmg-root-pbfm-balanced-16gpu-20261022
+git_workspace:
+  repos:
+    - repo_url: https://gitlab.mondorobotics.com/sysdev/linux-userspace.git
+      commit_sha: 3a5144ccd21f76392b9a44f43d2c9342ec03eb0e
+      includes:
+        - algo/md-pmg
+        - algo/md_mogen
+        - infra/md-assets/robots/rx/rx_p2_27dof_1014
+        - algo/md-gmt-lab-6-0/mimic_baseline/source/mimic_baseline/mimic_baseline/sensors
+cwd: algo/md-pmg
+log_folder: logs
+pip_directories: [algo/md-pmg, algo/md_mogen]
+pip_packages:
+  - adam-atan2-pytorch==0.4.1
+  - swanlab==0.9.4
+  - warp-lang==1.11.1
+tasks:
+  - name: md-pmg-root-pbfm-balanced-16gpu
+    type: robot_trainer
+    mlflow_enabled: false
+    entry: scripts/train_root_pbfm.py
+    args: [train, --config, configs/root_pbfm_balanced.yaml]

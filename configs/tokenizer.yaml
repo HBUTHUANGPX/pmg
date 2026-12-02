@@ -1,0 +1,49 @@
+stage: tokenizer
+cache: /data/nas_ray/motion_datasets/md_pmg/small3488-25hz-zup-no-backward-ascent-20261021
+urdf: infra/md-assets/robots/rx/rx_p2_27dof_1014/rx_p2_27dof_1014_nohead.urdf
+output: outputs/md-pmg/joint-fk-v1/tokenizer
+model:
+  decoder_representation: joint_fk_v1
+  tokenizer: {width: 128, layers: 2, heads: 4, ffn: 256}
+  root: {width: 512, layers: 3, heads: 16, ffn: 1024}
+  body: {width: 1024, layers: 8, heads: 16, ffn: 1024}
+  fps: 25
+  patch: 4
+  latent_dim: 128
+  levels: 64
+  diffusion_steps: 10
+  text_dim: 4096
+  contact_distance: 0.03
+  contact_speed: 0.05
+loss:
+  joint: 1.0
+  root_rotation: 1.0
+  fk_position: 0.5
+  fk_rotation: 0.5
+  velocity: 0.1
+  acceleration: 0.01
+  velocity_consistency: 0.1
+  sliding: 0.01
+  penetration: 0.01
+  auxiliary_warmup: 1000
+train:
+  device: cuda
+  cpu_threads: 4
+  seed: 20261020
+  batch_size: 128
+  microbatch: 32
+  steps: 4000000
+  learning_rate: 0.00002
+  warmup_steps: 10000
+  gradient_clip: 1.0
+  precision: fp32
+  statistics_windows: 128000
+  tokenizer_lengths: [28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 84, 88, 92, 96, 100, 104, 108, 112, 116, 120, 124, 128, 132, 136, 140, 144, 148, 152, 156, 160, 164, 168, 172, 176, 180, 184, 188, 192, 196, 200, 204, 208, 212, 216, 220, 224, 228, 232, 236, 240, 244, 248]
+  history_lengths: [4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48]
+  generation_lengths: [52]
+  max_frames: 248
+  log_every: 100
+  checkpoint_every: 10000
+  swanlab: true
+  swanlab_project: md-pmg-rxp2
+  swanlab_mode: cloud

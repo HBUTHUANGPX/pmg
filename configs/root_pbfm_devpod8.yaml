@@ -1,0 +1,70 @@
+# Eight-GPU developer training; same global batch and budget as the 16-GPU candidate.
+stage: root
+cache: /data/nas_ray/motion_datasets/md_pmg/pbfm-reference-combined-head29-20261022-v3
+urdf: /data/nas_ray/md-ai-kit/jerry.huang/logs/md_mogen/perceptive-assets-20261017/robot_assets/rx_p2_27dof_1014_nohead.urdf
+tokenizer_checkpoint: /data/nas_ray/md-ai-kit/jerry.huang/logs/md_pmg/tokenizer-3488-w256-l4-20261021/tokenizer/step-0100000.pt
+output: /data/nas_ray/md-ai-kit/jerry.huang/logs/md_pmg/root-pbfm-devpod8-20261022-r3/root-pbfm-devpod8-20261022-r3
+model:
+  coordinate_frame: z_up
+  decoder_representation: joint_local_v2
+  contact_head: raw_mse
+  tokenizer: {width: 256, layers: 4, heads: 4, ffn: 512}
+  root: {width: 512, layers: 3, heads: 16, ffn: 1024}
+  fps: 25
+  patch: 4
+  latent_dim: 64
+  levels: 64
+  diffusion_steps: 10
+  text_dim: 4096
+  contact_distance: 0.03
+  contact_speed: 0.05
+loss:
+  root: 1.0
+  actual_path: 1.0
+  goal: 1.0
+  heading: 1.0
+  heading_norm: 0.1
+  velocity: 0.1
+  acceleration: 0.01
+  join: 0.1
+  penetration: 0.01
+train:
+  device: cuda
+  cpu_threads: 2
+  seed: 20261022
+  batch_size: 512
+  microbatch: 64
+  steps: 100000
+  learning_rate: 0.00002
+  warmup_steps: 1000
+  generated_history_warmup_steps: 2000
+  gradient_clip: 1.0
+  precision: fp32
+  start_anchor: measured_history
+  history_lengths: [8, 16, 32]
+  generation_lengths: [28, 52, 80, 96]
+  time_pairs:
+    - [8, 28]
+    - [8, 52]
+    - [8, 80]
+    - [8, 96]
+    - [16, 28]
+    - [16, 52]
+    - [16, 80]
+    - [16, 96]
+    - [32, 28]
+    - [32, 52]
+    - [32, 80]
+  history_advances: [4, 8, 12, 16]
+  future_condition_lengths: [0]
+  generated_history_probability: 0.5
+  pbfm_noise_probability: 0.5
+  max_frames: 144
+  terrain_weights: {flat: 0.5, stair_up: 0.25, stair_down: 0.25}
+  repeat_stair_endpoints: true
+  log_every: 1
+  checkpoint_every: 5000
+  swanlab: true
+  swanlab_run_id: null
+  swanlab_project: md-pmg-rxp2-root-pbfm-balanced-20261022
+  swanlab_mode: cloud

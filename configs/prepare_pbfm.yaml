@@ -1,0 +1,15 @@
+# Clean PBFM references only. Rollout/actual descriptors are outside this input.
+reference_index: /data/nas_ray/motion_datasets/md_pmg/pbfm-reference-inputs-20261022-v2
+scene: /data/nas_ray/motion_datasets/rx_p2_pbfm_demo/2026-10-20/PFBM_demo/scenes/erp_mixed_rx_p2_1016/terrain.json
+output: /data/nas_ray/motion_datasets/md_pmg/pbfm-reference-cache-20261022-v2
+erp_output: /data/nas_ray/motion_datasets/md_pmg/pbfm-reference-erp-head29-20261022-v2
+urdf: /data/nas_ray/md-ai-kit/jerry.huang/logs/md_mogen/perceptive-assets-20261017/robot_assets/rx_p2_27dof_1014_nohead.urdf
+sensor_dir: null
+old_cache: /data/nas_ray/motion_datasets/md_pmg/clean-forward-stairs-head29-20261022
+final_output: /data/nas_ray/motion_datasets/md_pmg/pbfm-reference-combined-head29-20261022-v3
+noise_cache: /data/nas_ray/motion_datasets/md_pmg/pbfm-noise-history-25hz-20261022-v1/manifest.json
+world: 8
+limit: 0
+device: cuda
+chunk_frames: 256
+verify_views: true

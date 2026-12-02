@@ -1,0 +1,9 @@
+motion_manifest: /data/nas_ray/motion_datasets/md_mogen/stairs-walk-run-bend-20261019/cache/manifest.json
+erp_cache: /data/nas_ray/motion_datasets/md_mogen/stairs-walk-run-bend-20261019/erp
+raw_root: null
+urdf: /data/nas_ray/md-ai-kit/jerry.huang/logs/md_mogen/perceptive-assets-20261017/robot_assets/rx_p2_27dof_1014_nohead.urdf
+output: /data/nas_ray/motion_datasets/md_pmg/small3812-25hz-v2-20261020
+device: cpu
+workers: 32
+cpu_threads: 1
+include_variants: true

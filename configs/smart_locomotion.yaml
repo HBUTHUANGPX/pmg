@@ -1,0 +1,24 @@
+# Local inference only. Replace checkpoint explicitly to use a newer Body model.
+checkpoint: /home/jerry_huang/HPX_Loco/local_artifacts/md_pmg/smart-locomotion-20261023/assets/body-40000.pt
+idle_clip: /home/jerry_huang/HPX_Loco/local_artifacts/md_pmg/smart-locomotion-20261023/assets/idle.pt
+scenes:
+  flat: /home/jerry_huang/HPX_Loco/local_artifacts/md_pmg/smart-locomotion-20261023/assets/flat.pt
+  pbfm: /home/jerry_huang/HPX_Loco/local_artifacts/md_pmg/smart-locomotion-20261023/assets/pbfm.pt
+urdf: /home/jerry_huang/HPX_Loco/local_artifacts/md_pmg/small3812-20261020/assets/rx_p2_27dof_1014_nohead.urdf
+device: cuda
+history_frames: 8
+generation_frames: 52
+replan_frames: 8
+sample_steps: 4
+seed: 7
+cpu_threads: 2
+speed: 0.3
+max_speed: 1.0
+boost: 1.5
+turn_rate: 0.6
+heartbeat_timeout: 2.0
+input_timeout: 0.35
+scan_mode: full
+host: 127.0.0.1
+port: 9003
+log_dir: /home/jerry_huang/HPX_Loco/local_artifacts/md_pmg/smart-locomotion-20261023/logs

@@ -1,0 +1,50 @@
+# Two-GPU execution check on four real clips, not a formal training budget.
+stage: tokenizer
+cache: /data/nas_ray/motion_datasets/md_pmg/smoke4-25hz-erp-index-20261020
+urdf: /data/nas_ray/md-ai-kit/jerry.huang/logs/md_mogen/perceptive-assets-20261017/robot_assets/rx_p2_27dof_1014_nohead.urdf
+output: /data/nas_ray/md-ai-kit/jerry.huang/logs/md_pmg/devpod-joint-fk-v1-20261020/tokenizer
+model:
+  decoder_representation: joint_fk_v1
+  tokenizer: {width: 128, layers: 2, heads: 4, ffn: 256}
+  root: {width: 512, layers: 3, heads: 16, ffn: 1024}
+  body: {width: 1024, layers: 8, heads: 16, ffn: 1024}
+  fps: 25
+  patch: 4
+  latent_dim: 128
+  levels: 64
+  diffusion_steps: 10
+  text_dim: 4096
+  contact_distance: 0.03
+  contact_speed: 0.05
+loss:
+  joint: 1.0
+  root_rotation: 1.0
+  fk_position: 0.5
+  fk_rotation: 0.5
+  velocity: 0.1
+  acceleration: 0.01
+  velocity_consistency: 0.1
+  sliding: 0.01
+  penetration: 0.01
+  auxiliary_warmup: 1000
+train:
+  device: cuda
+  cpu_threads: 4
+  seed: 20261020
+  batch_size: 128
+  microbatch: 32
+  steps: 200
+  learning_rate: 0.00002
+  warmup_steps: 10
+  gradient_clip: 1.0
+  precision: fp32
+  statistics_windows: 512
+  tokenizer_lengths: [28, 52, 80, 124, 248]
+  history_lengths: [4, 8, 16, 32, 48]
+  generation_lengths: [52]
+  max_frames: 248
+  log_every: 10
+  checkpoint_every: 100
+  swanlab: true
+  swanlab_project: md-pmg-devpod-smoke
+  swanlab_mode: offline

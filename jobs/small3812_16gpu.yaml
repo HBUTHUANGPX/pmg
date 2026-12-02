@@ -1,0 +1,22 @@
+config_version: 1
+cluster: baidu_bd_a800
+image: md-gmt-lab-6-0:isaaclab-3.0.0-beta2-sim-6.0.1.0-ray-2.52.0
+num_gpus: 16
+experiment_name: md-pmg-small3812-16gpu-20261020
+git_workspace:
+  repos:
+    - repo_url: https://gitlab.mondorobotics.com/sysdev/linux-userspace.git
+      # Reviewed runtime code and formal configuration snapshot.
+      commit_sha: 09d98544a643bf8d0b71725192f4945ed485c46a
+      includes: [algo/md-pmg]
+cwd: algo/md-pmg
+log_folder: logs
+pip_directories: [algo/md-pmg]
+pip_packages: [adam-atan2-pytorch==0.4.1, swanlab==0.9.4, warp-lang==1.11.1]
+tasks:
+  - name: md-pmg-small3812-tokenizer-generator
+    type: robot_trainer
+    mlflow_enabled: false
+    entry: scripts/train_sequence.py
+    args: [--config, configs/small3812_tokenizer.yaml,
+           --config, configs/small3812_generator.yaml]

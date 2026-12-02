@@ -1,0 +1,10 @@
+# Replace inputs with the actual, mutually matching source manifests.
+motion_manifest: inputs/md-pmg/motion-manifest.json
+erp_cache: inputs/md-pmg/erp
+raw_root: null
+urdf: infra/md-assets/robots/rx/rx_p2_27dof_1014/rx_p2_27dof_1014_nohead.urdf
+output: outputs/md-pmg/cache
+device: cpu
+workers: 1
+cpu_threads: 1
+include_variants: false

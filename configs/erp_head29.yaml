@@ -1,0 +1,14 @@
+cache: /home/jerry_huang/HPX_Loco/local_artifacts/md_pmg/stair-audit-20261021
+erp_index: /home/jerry_huang/HPX_Loco/local_artifacts/md_pmg/erp-head29-20261021/source-erp-index.json
+motion_header: /home/jerry_huang/HPX_Loco/local_artifacts/md_pmg/erp-head29-20261021/motion-header.json
+output: /home/jerry_huang/HPX_Loco/local_artifacts/md_pmg/erp-head29-20261021/output
+published_output: /data/nas_ray/motion_datasets/md_pmg/small3488-25hz-zup-head29-20261021
+urdf: /home/jerry_huang/HPX_Loco/local_artifacts/md_pmg/small3812-20261020/assets/rx_p2_27dof_1014_nohead.urdf
+device: cuda:0
+head_pitch_down_deg: 29.0
+chunk_frames: 128
+cpu_threads: 2
+source_host: root@172.21.1.116
+source_python: /opt/miniforge/envs/isaacray/bin/python
+source_code: /root/md-pmg-erp-head29-feed-20261021/src
+source_cache: /data/nas_ray/motion_datasets/md_pmg/small3488-25hz-zup-no-backward-ascent-20261021

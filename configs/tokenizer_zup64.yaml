@@ -1,0 +1,47 @@
+# Selected combination. Supply independent v3 cache/output paths before use.
+# Existing formal-training YAML files and outputs are intentionally unchanged.
+stage: tokenizer
+cache: /data/nas_ray/motion_datasets/md_pmg/small3488-25hz-zup-no-backward-ascent-20261021
+urdf: /actual/rx_p2_27dof_1014_nohead.urdf
+output: /actual/md-pmg-zup64-tokenizer
+model:
+  coordinate_frame: z_up
+  decoder_representation: joint_local_v2
+  contact_head: raw_mse
+  tokenizer: {width: 128, layers: 2, heads: 4, ffn: 256}
+  fps: 25
+  patch: 4
+  latent_dim: 64
+  levels: 64
+  contact_distance: 0.03
+  contact_speed: 0.05
+loss:
+  joint: 1.0
+  root_rotation: 4.0
+  fk_position: 0.5
+  fk_rotation: 0.5
+  joint_velocity: 0.1
+  sliding: 0.01
+  velocity_consistency: 0.0
+  anchor_position: 0.1
+  anchor_rotation: 0.1
+train:
+  device: cuda
+  cpu_threads: 2
+  seed: 20261021
+  batch_size: 32
+  microbatch: 32
+  steps: 10000
+  learning_rate: 0.00002
+  warmup_steps: 50
+  gradient_clip: 1.0
+  precision: fp32
+  statistics_windows: 512
+  tokenizer_lengths: [28, 52, 80, 124]
+  max_frames: 124
+  log_every: 1
+  log_flush_every: 10
+  motion_metrics: true
+  fsq_log_every: 100
+  checkpoint_every: 2000
+  swanlab: false
